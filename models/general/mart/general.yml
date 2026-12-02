@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: general_models
+    columns:
+      - name: model
+        data_tests: [unique, not_null]
+      - name: sha256
+        data_tests: [not_null]
+  - name: general_classes
+    columns:
+      - name: class
+        data_tests: [unique, not_null]
+  - name: general_small_area
+    columns:
+      - name: key_code
+        data_tests: [unique, not_null]
+      - name: class
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('general_classes')
+                field: class

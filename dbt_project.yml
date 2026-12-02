@@ -1,0 +1,42 @@
+name: "area_classification"
+version: "1.0.0"
+
+profile: "area_classification"
+
+model-paths: ["models"]
+macro-paths: ["shared/macros"]
+
+vars:
+  # 汎用の地域分類のモデル (reference/general/<名前>.json)。fit をやり直したらここを変える
+  general_model: census2020-v1
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  area_classification:
+    +database: area_classification
+    +materialized: table
+    # 表はまるごと作り直す (incremental にすると削除ファイルができ、Parquet だけを読む利用者が消した行を読む)。
+    # 町丁目の表は、area_profile と同じく行グループを 2,048 行にし、都道府県ごとのファイルに分ける。
+    # 行グループの大きさはスキーマに付ける (dbt は __dbt_tmp に書いてから改名するので、テーブルに付けても効かない)
+    general:
+      # 他のデータセットの表を読む stg。ビューにすると利用者の手元に無いカタログを指し、
+      # テーブルにすると同じ行を 2 重に持つので、ephemeral にする
+      stg:
+        +materialized: ephemeral
+      +pre-hook:
+        - "CREATE SCHEMA IF NOT EXISTS area_classification.general"
+        - "CALL area_classification.set_option('parquet_row_group_size', 2048, schema => 'general')"
+        - "CALL area_classification.set_option('parquet_compression', 'zstd', schema => 'general')"
+      # 分けて書くテーブルは 1 スレッドで書き、書き出しの区切りを行グループの倍数にして、key_code の並びを保つ
+      mart:
+        general_small_area:
+          +partitioned_by: prefecture_code
+          +pre-hook:
+            - "SET threads = 1"
+            - "SET partitioned_write_flush_threshold = 491520"
+          +post-hook:
+            - "RESET threads"
+            - "RESET partitioned_write_flush_threshold"

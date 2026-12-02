@@ -1,0 +1,25 @@
+name: Apply
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 毎月 5 日 05:00 JST。area_profile (毎月 4 日) の後に、元のデータセットの更新を取り込む
+    - cron: "0 20 4 * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: area_classification
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

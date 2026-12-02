@@ -1,0 +1,16 @@
+[project]
+name = "dataset-area-classification"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fdl-cli>=0.19.0",
+    "dbt-core>=1.11.2",
+    "dbt-duckdb>=1.10.0",
+]
+
+[dependency-groups]
+# scripts/fit.py だけが使う。毎月の Sync には入れない
+fit = [
+    "scikit-learn>=1.6",
+    "numpy>=2",
+]
