@@ -17,7 +17,7 @@ Queria の公開データセット e_stat・area_profile を読んで作りま�
 
 | テーブル | 内容 |
 | --- | --- |
-| `general.small_area` | 町丁目ごとの分類。1 行が国勢調査の小地域 1 つ |
+| `general.small_areas` | 町丁目ごとの分類。1 行が国勢調査の小地域 1 つ |
 | `general.classes` | 分類の一覧。1 行が分類 1 つで、全国平均より多い指標・少ない指標を持つ |
 | `general.models` | 分類のモデル。1 行がモデル 1 つで、中身の JSON はアセット |
 
@@ -27,7 +27,7 @@ Queria の公開データセット e_stat・area_profile を読んで作りま�
 
 ```sql
 SELECT key_code, class_name, probability, second_class_name, second_probability
-FROM area_classification.general.small_area
+FROM area_classification.general.small_areas
 WHERE key_code LIKE '08220%'
 ORDER BY key_code;
 ```
@@ -48,7 +48,7 @@ ORDER BY class;
 手順は fit と predict に分かれます。
 
 - fit（国勢調査が新しくなったときか、作り方を変えたときに手で実行）: `uv run --group fit python scripts/fit.py census2020-v1`。結果を `reference/general/<名前>.json` に書き、コミットする。`dbt_project.yml` の `general_model` をその名前にする。分類の名前（`types[].name`）は JSON を見て人が書き入れる
-- predict（毎月の Sync）: dbt の SQL（`models/general/mart/general_small_area.sql`）が JSON を読み、分類ごとの確率を出す。scikit-learn の `predict_proba` と同じ計算で、JSON の `check` の町丁目で一致を試験する（`tests/matches_fit.sql`）
+- predict（毎月の Sync）: dbt の SQL（`models/general/mart/general_small_areas.sql`）が JSON を読み、分類ごとの確率を出す。scikit-learn の `predict_proba` と同じ計算で、JSON の `check` の町丁目で一致を試験する（`tests/matches_fit.sql`）
 
 モデルの作り方:
 
@@ -61,4 +61,4 @@ ORDER BY class;
 
 ## ファイルの分け方
 
-`general.small_area` は行グループを 2,048 行にし、都道府県コード（`prefecture_code`）ごとのファイルに分けています。表は毎回まるごと作り直します。
+`general.small_areas` は行グループを 2,048 行にし、都道府県コード（`prefecture_code`）ごとのファイルに分けています。表は毎回まるごと作り直します。

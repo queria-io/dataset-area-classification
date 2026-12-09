@@ -1,5 +1,3 @@
-{{ config(alias='small_area') }}
-
 {# 町丁目の地域分類。1 行が町丁目 1 つ。
    reference/general/<モデル>.json (scripts/fit.py が fit したもの) を読み、
    general_features の指標から分類ごとの確率を出す (scikit-learn の predict_proba と同じ計算)。

@@ -1,8 +1,8 @@
-{{ config(materialized=('table' if var('fit', false) else 'ephemeral'), alias='features') }}
+{{ config(materialized=('table' if var('fit', false) else 'ephemeral')) }}
 
 {# 地域分類の入力。1 行が町丁目 1 つと指標 1 つ (縦長)。
    scripts/fit.py が fit に使い (--vars '{fit: true}' でテーブルにする)、
-   general_small_area が predict に使う。同じ SQL を通るので、fit と predict の入力は必ず一致する。
+   general_small_areas が predict に使う。同じ SQL を通るので、fit と predict の入力は必ず一致する。
 
    - 構成比 (足すと 1 になる区分) は clr 変換 (区分の対数から区分の対数の平均を引く) にする。
      割合のまま主成分分析にかけると、足して 1 になる制約から見かけの相関が出るため (Aitchison の組成データ解析)。
