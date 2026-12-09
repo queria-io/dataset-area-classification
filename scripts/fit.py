@@ -91,10 +91,10 @@ def build_features(work: Path, reuse: bool) -> tuple[list[str], np.ndarray, list
     ).fetchall()]
     columns = ", ".join(f"max(value) FILTER (WHERE feature = '{f}')" for f in features)
     rows = con.execute(f"""
-        SELECT f.key_code, ln(s.residential_price_median) AS log_price, {columns}
+        SELECT f.key_code, ln(s.residential_price_median_yen_per_m2) AS log_price, {columns}
         FROM w.general.features f
-        JOIN ap.profile.small_area s USING (key_code)
-        GROUP BY f.key_code, s.residential_price_median
+        JOIN ap.profile.indicators_by_small_area s USING (key_code)
+        GROUP BY f.key_code, s.residential_price_median_yen_per_m2
         ORDER BY f.key_code
     """).fetchall()
     keys = [r[0] for r in rows]

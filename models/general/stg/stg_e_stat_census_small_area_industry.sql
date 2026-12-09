@@ -1,3 +1,3 @@
-{# e_stat.census.census_small_area_industry を読む。Queria の公開データセットの表をこのデータセットの raw とみなす #}
+{# e_stat.census.employed_persons_by_industry_and_small_area を読む。Queria の公開データセットの表をこのデータセットの raw とみなす #}
 
-select * from e_stat.census.census_small_area_industry
+select * from e_stat.census.employed_persons_by_industry_and_small_area

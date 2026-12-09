@@ -8,8 +8,8 @@ Queria の公開データセット e_stat・area_profile を読んで作りま�
 
 | 原典 | 使うテーブル |
 | --- | --- |
-| [国勢調査](https://www.e-stat.go.jp/gis)（総務省統計局、令和2年） | `e_stat.census.census_small_area_age`・`_household`・`_household_size`・`_housing`・`_building_type`・`_industry`・`_economic_type`、`area_profile.profile.small_area`（人口・面積） |
-| [国土数値情報 駅別乗降客数データ](https://nlftp.mlit.go.jp/ksj/)（国土交通省） | `area_profile.profile.small_area`（最寄り駅からの距離） |
+| [国勢調査](https://www.e-stat.go.jp/gis)（総務省統計局、令和2年） | `e_stat.census.population_by_age_and_small_area`・`e_stat.census.households_by_family_type_and_small_area`・`e_stat.census.households_by_size_and_small_area`・`e_stat.census.households_by_tenure_and_small_area`・`e_stat.census.households_by_building_type_and_small_area`・`e_stat.census.employed_persons_by_industry_and_small_area`・`e_stat.census.households_by_economic_type_and_small_area`、`area_profile.profile.indicators_by_small_area`（人口・面積） |
+| [国土数値情報 駅別乗降客数データ](https://nlftp.mlit.go.jp/ksj/)（国土交通省） | `area_profile.profile.indicators_by_small_area`（最寄り駅からの距離） |
 
 元データの利用規約に従います。
 

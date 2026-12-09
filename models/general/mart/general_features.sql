@@ -22,67 +22,67 @@ with area as (
 ),
 
 age as (
-    select area as key_code, part, sum(value) as n
+    select area_code as key_code, part, sum(value) as n
     from (
         select
-            area,
+            area_code,
             value,
             case
-                when cat01 in ('0020', '0030', '0040') then 'age_0_14'
-                when cat01 in ('0050', '0060') then 'age_15_24'
-                when cat01 in ('0070', '0080', '0090', '0100') then 'age_25_44'
-                when cat01 in ('0110', '0120', '0130', '0140') then 'age_45_64'
-                when cat01 in ('0150', '0160') then 'age_65_74'
-                when cat01 = '0200' then 'age_75_over'
+                when item_code in ('0020', '0030', '0040') then 'age_0_14'
+                when item_code in ('0050', '0060') then 'age_15_24'
+                when item_code in ('0070', '0080', '0090', '0100') then 'age_25_44'
+                when item_code in ('0110', '0120', '0130', '0140') then 'age_45_64'
+                when item_code in ('0150', '0160') then 'age_65_74'
+                when item_code = '0200' then 'age_75_over'
             end as part
         from {{ ref('stg_e_stat_census_small_area_age') }}
-        where cat02 = '1' and length(area) in (9, 11)
+        where cat02 = '1' and length(area_code) in (9, 11)
     )
     where part is not null
     group by all
 ),
 
 household_total as (
-    select area as key_code, sum(value) as n
+    select area_code as key_code, sum(value) as n
     from {{ ref('stg_e_stat_census_small_area_household') }}
-    where cat02 = '1' and length(area) in (9, 11) and cat01 = '0010'
+    where cat02 = '1' and length(area_code) in (9, 11) and item_code = '0010'
     group by all
 ),
 
 -- 世帯: 単身・夫婦と子・夫婦のみと、それ以外。分母は一般世帯数
 household as (
-    select area as key_code, if(cat01 = '0050', 'household_couple_child', 'household_couple_only') as part, value as n
+    select area_code as key_code, if(item_code = '0050', 'household_couple_child', 'household_couple_only') as part, value as n
     from {{ ref('stg_e_stat_census_small_area_household') }}
-    where cat02 = '1' and length(area) in (9, 11) and cat01 in ('0040', '0050')
+    where cat02 = '1' and length(area_code) in (9, 11) and item_code in ('0040', '0050')
     union all
-    select area, 'household_single', value
+    select area_code, 'household_single', value
     from {{ ref('stg_e_stat_census_small_area_household_size') }}
-    where cat02 = '1' and length(area) in (9, 11) and cat01 = '0020'
+    where cat02 = '1' and length(area_code) in (9, 11) and item_code = '0020'
 ),
 
 -- 住宅の所有: 持ち家・民営借家と、それ以外 (公営・UR・給与住宅など)。分母は住宅に住む一般世帯
 tenure as (
-    select area as key_code, case cat01 when '0010' then 'total' when '0020' then 'tenure_owned' else 'tenure_private_rent' end as part, value as n
+    select area_code as key_code, case item_code when '0010' then 'total' when '0020' then 'tenure_owned' else 'tenure_private_rent' end as part, value as n
     from {{ ref('stg_e_stat_census_small_area_housing') }}
-    where cat02 = '1' and length(area) in (9, 11)
+    where cat02 = '1' and length(area_code) in (9, 11)
 ),
 
 -- 住宅の建て方: 一戸建・共同住宅 (1・2 階、3〜5 階、6 階以上) と、それ以外 (長屋建・その他)。分母は主世帯数
 building as (
-    select area as key_code, part, sum(value) as n
+    select area_code as key_code, part, sum(value) as n
     from (
         select
-            area,
+            area_code,
             value,
             case
-                when cat01 = '0010' then 'total'
-                when cat01 = '0020' then 'building_detached'
-                when cat01 = '0050' then 'building_apartment_low'
-                when cat01 = '0060' then 'building_apartment_mid'
-                when cat01 in ('0070', '0080') then 'building_apartment_high'
+                when item_code = '0010' then 'total'
+                when item_code = '0020' then 'building_detached'
+                when item_code = '0050' then 'building_apartment_low'
+                when item_code = '0060' then 'building_apartment_mid'
+                when item_code in ('0070', '0080') then 'building_apartment_high'
             end as part
         from {{ ref('stg_e_stat_census_small_area_building_type') }}
-        where cat02 = '1' and length(area) in (9, 11)
+        where cat02 = '1' and length(area_code) in (9, 11)
     )
     where part is not null
     group by all
@@ -90,21 +90,21 @@ building as (
 
 -- 就業者の産業 (住んでいる人の産業): 農林漁業・建設と製造・情報と金融と専門職・小売と飲食と生活サービス・医療福祉と、それ以外
 industry as (
-    select area as key_code, part, sum(value) as n
+    select area_code as key_code, part, sum(value) as n
     from (
         select
-            area,
+            area_code,
             value,
             case
-                when cat01 = '0010' then 'total'
-                when cat01 in ('0020', '0040') then 'industry_primary'
-                when cat01 in ('0060', '0070') then 'industry_construction_manufacturing'
-                when cat01 in ('0090', '0120', '0130', '0140') then 'industry_knowledge'
-                when cat01 in ('0110', '0150', '0160') then 'industry_retail_service'
-                when cat01 = '0180' then 'industry_health'
+                when item_code = '0010' then 'total'
+                when item_code in ('0020', '0040') then 'industry_primary'
+                when item_code in ('0060', '0070') then 'industry_construction_manufacturing'
+                when item_code in ('0090', '0120', '0130', '0140') then 'industry_knowledge'
+                when item_code in ('0110', '0150', '0160') then 'industry_retail_service'
+                when item_code = '0180' then 'industry_health'
             end as part
         from {{ ref('stg_e_stat_census_small_area_industry') }}
-        where cat02 = '1' and length(area) in (9, 11)
+        where cat02 = '1' and length(area_code) in (9, 11)
     )
     where part is not null
     group by all
@@ -147,22 +147,22 @@ clr as (
 
 -- 1 つの割合: 65 歳以上のいる世帯 (一般世帯のうち)、自営業主 (就業者のうち)、就業者のいない世帯 (一般世帯のうち)
 ratio as (
-    select area as key_code, 'with_65_over' as feature,
-        sum(value) filter (where cat01 = '0090') / nullif(sum(value) filter (where cat01 = '0010'), 0) as p
+    select area_code as key_code, 'with_65_over' as feature,
+        sum(value) filter (where item_code = '0090') / nullif(sum(value) filter (where item_code = '0010'), 0) as p
     from {{ ref('stg_e_stat_census_small_area_household') }}
-    where cat02 = '1' and length(area) in (9, 11)
+    where cat02 = '1' and length(area_code) in (9, 11)
     group by all
     union all
-    select area, 'self_employed',
-        sum(value) filter (where cat01 = '0240') / nullif(sum(value) filter (where cat01 = '0260'), 0)
+    select area_code, 'self_employed',
+        sum(value) filter (where item_code = '0240') / nullif(sum(value) filter (where item_code = '0260'), 0)
     from {{ ref('stg_e_stat_census_small_area_industry') }}
-    where cat02 = '1' and length(area) in (9, 11)
+    where cat02 = '1' and length(area_code) in (9, 11)
     group by all
     union all
-    select area, 'non_working_household',
-        sum(value) filter (where cat01 = '0050') / nullif(sum(value) filter (where cat01 = '0010'), 0)
+    select area_code, 'non_working_household',
+        sum(value) filter (where item_code = '0050') / nullif(sum(value) filter (where item_code = '0010'), 0)
     from {{ ref('stg_e_stat_census_small_area_economic_type') }}
-    where cat02 = '1' and length(area) in (9, 11)
+    where cat02 = '1' and length(area_code) in (9, 11)
     group by all
 ),
 

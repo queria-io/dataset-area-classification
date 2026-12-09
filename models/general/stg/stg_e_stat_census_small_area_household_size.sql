@@ -1,3 +1,3 @@
-{# e_stat.census.census_small_area_household_size を読む。Queria の公開データセットの表をこのデータセットの raw とみなす #}
+{# e_stat.census.households_by_size_and_small_area を読む。Queria の公開データセットの表をこのデータセットの raw とみなす #}
 
-select * from e_stat.census.census_small_area_household_size
+select * from e_stat.census.households_by_size_and_small_area
