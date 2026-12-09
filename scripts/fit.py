@@ -1,7 +1,7 @@
 """町丁目の地域分類のモデルを fit し、reference/general/<名前>.json に書く。
 
 国勢調査が新しくなったときか、手法を変えたときだけ手で実行する。毎月の Sync は実行しない
-(Sync は JSON を読んで dbt の SQL で predict するだけ。models/general/mart/general_small_area.sql)。
+(Sync は JSON を読んで dbt の SQL で predict するだけ。models/general/mart/general_small_areas.sql)。
 
     uv run --group fit python scripts/fit.py census2020-v1
     uv run --group fit python scripts/fit.py census2020-v1 --reuse   # 前回の入力 (.fit/) を使う

@@ -11,7 +11,7 @@ models:
     columns:
       - name: class
         data_tests: [unique, not_null]
-  - name: general_small_area
+  - name: general_small_areas
     columns:
       - name: key_code
         data_tests: [unique, not_null]

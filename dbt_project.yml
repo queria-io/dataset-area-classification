@@ -7,6 +7,8 @@ model-paths: ["models"]
 macro-paths: ["shared/macros"]
 
 vars:
+  # 公開名からスキーマ名・データセット名・mart_ を外す (shared/macros/generate_alias_name.sql)
+  public_names: true
   # 汎用の地域分類のモデル (reference/general/<名前>.json)。fit をやり直したらここを変える
   general_model: census2020-v1
 
@@ -32,7 +34,7 @@ models:
         - "CALL area_classification.set_option('parquet_compression', 'zstd', schema => 'general')"
       # 分けて書くテーブルは 1 スレッドで書き、書き出しの区切りを行グループの倍数にして、key_code の並びを保つ
       mart:
-        general_small_area:
+        general_small_areas:
           +partitioned_by: prefecture_code
           +pre-hook:
             - "SET threads = 1"

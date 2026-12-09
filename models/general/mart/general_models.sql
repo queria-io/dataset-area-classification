@@ -1,5 +1,3 @@
-{{ config(alias='models') }}
-
 {# 地域分類のモデル。1 行がモデル 1 つ。モデルの JSON (fit の結果) はこのデータセットのアセットとして入れ、
    sha256 で取得できる (main.py が data/assets に写す)。同じ JSON と general_features の指標から、
    SQL か Python で同じ predict を再現できる #}

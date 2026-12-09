@@ -8,6 +8,6 @@ with expected as (
 
 select e.*, s.class as actual_class, s.probability as actual_probability
 from expected e
-left join {{ ref('general_small_area') }} s using (key_code)
+left join {{ ref('general_small_areas') }} s using (key_code)
 where s.class is distinct from e.type
    or abs(s.probability - e.probability) > 1e-4
