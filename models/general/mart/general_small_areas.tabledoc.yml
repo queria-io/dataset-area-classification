@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 町丁目の地域分類
-description: |-
-  町丁目ごとの地域分類です。1 行が国勢調査の小地域（町丁目）1 つです。令和2年国勢調査の小地域集計（年齢・世帯・住宅の所有と建て方・就業者の産業）と人口密度・駅からの距離から、混合ガウスモデルで分けました。
+title:
+  ja: 町丁目の地域分類
+  en: Area classification of towns
+description:
+  ja: |-
+    町丁目ごとの地域分類です。1 行が国勢調査の小地域（町丁目）1 つです。令和2年国勢調査の小地域集計（年齢・世帯・住宅の所有と建て方・就業者の産業）と人口密度・駅からの距離から、混合ガウスモデルで分けました。
 
-  - 分類の名前と特徴は classes、作り方と評価は models にあります。分類の番号はモデルの中でだけ意味を持ちます
-  - 1 つの分類に決めず、分類ごとの確率を出しています。確率の最も大きい分類と 2 番目の分類を載せています。確率が低い町丁目は、複数の分類の性格を持つ地域です
-  - 人口 50 人未満の町丁目と、国勢調査で秘匿・合算された町丁目は行がありません
-  - 同じ結果は、モデルの JSON（models の sha256 のアセット）と、このデータセットの dbt の SQL で再現できます
+    - 分類の名前と特徴は classes、作り方と評価は models に載せています。分類の番号はモデルごとに付けた番号で、別のモデルの同じ番号とは対応しません
+    - 1 つの分類に決めず、分類ごとの確率を求めています。確率が最も大きい分類と 2 番目の分類を載せています。確率が低い町丁目は、複数の分類の特徴を併せ持ちます
+    - 人口 50 人未満の町丁目と、国勢調査で秘匿・合算された町丁目は行がありません
+    - 同じ結果は、モデルの JSON（models の sha256 のアセット）とこのデータセットの dbt の SQL で再現できます
+  en: |-
+    Area classification of towns (chome). Each row is one small area (town) of the national census. A Gaussian mixture model separates them using the small area tabulation of the 2020 Population Census (age, households, housing tenure and type, industry of employed persons), population density, and distance to the nearest station.
+
+    - The class names and characteristics are in classes, and the method and evaluation are in models. A class number is assigned within each model and does not correspond to the same number in another model
+    - A town is not assigned to a single class. The model computes a probability for each class, and the table has the most probable class and the second most probable class. A town with low probabilities combines the characteristics of several classes
+    - Towns with fewer than 50 residents and towns whose census figures are suppressed or merged have no row
+    - The same results can be reproduced from the model JSON (the asset named by sha256 in models) and the dbt SQL of this dataset
 primary_key: [key_code]
 sources: [gis, ksj]
 columns:
