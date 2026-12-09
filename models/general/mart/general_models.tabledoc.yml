@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地域分類のモデル
-description: |-
-  町丁目を地域分類に分けたモデルです。1 行がモデル 1 つです。モデルの中身（標準化の値・主成分の係数・分類ごとの重みと平均と共分散）は JSON のファイルで、このデータセットのアセットとして保存しています。
+title:
+  ja: 地域分類のモデル
+  en: Area classification models
+description:
+  ja: |-
+    町丁目を地域分類に分けたモデルの一覧です。1 行がモデル 1 つです。モデルの内容（標準化の値・主成分の係数・分類ごとの重みと平均と共分散）は JSON のファイルで、このデータセットのアセットとして保存しています。
 
-  - ファイルは `https://data.queria.io/datasets/queria/area_classification/assets/<sha256>` から取得できます
-  - 作り方: 構成比は clr 変換、割合はロジット、人口密度と駅からの距離は対数にして標準化し、主成分分析で固有値が 1 以上の主成分を残します。その上で混合ガウスモデルを当てはめ、分類の数は ICL が最小になる数にします。大分類の中も同じ規則で分けます
-  - モデルは国勢調査が新しくなったときか、作り方を変えたときに作り直し、名前の番号を上げます
+    - ファイルは `https://data.queria.io/datasets/queria/area_classification/assets/<sha256>` から取得できます
+    - 作り方は次のとおりです。構成比は clr 変換、割合はロジット変換、人口密度と駅からの距離は対数変換してから標準化し、主成分分析で固有値が 1 以上の主成分を残します。その主成分に混合ガウスモデルを当てはめ、ICL が最小になる数を分類の数にします。大分類の中の分類も同じ規則で分けます
+    - モデルは、国勢調査が新しくなったときか作り方を変えたときに作り直し、名前の番号を上げます
+  en: |-
+    A list of the models used to classify towns (chome) into area classes. Each row is one model. The contents of a model (standardization values, principal component coefficients, and the weights, means, and covariances of each class) are stored as a JSON file, an asset of this dataset.
+
+    - Download a file from `https://data.queria.io/datasets/queria/area_classification/assets/<sha256>`
+    - Method: compositional shares are transformed with the centered log-ratio (clr), proportions with the logit, and population density and distance to the nearest station with the logarithm, then all are standardized. Principal component analysis keeps the components with eigenvalues of at least 1, a Gaussian mixture model is fitted to them, and the number of classes is the one that minimizes the integrated completed likelihood (ICL). Classes within each top-level group are split by the same rule
+    - A model is rebuilt when a new census is released or the method changes, and the number in its name is incremented
 primary_key: [model]
 sources: [gis, ksj]
 columns:

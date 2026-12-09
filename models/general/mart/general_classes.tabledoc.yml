@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地域分類の一覧
-description: |-
-  町丁目の地域分類の一覧です。1 行が分類 1 つで、全国平均より多い指標・少ない指標と、当てはまる町丁目の数を持ちます。
+title:
+  ja: 地域分類の一覧
+  en: Area classes
+description:
+  ja: |-
+    町丁目の地域分類の一覧です。1 行が分類 1 つで、分類ごとに、全国平均より大きい指標・小さい指標と、その分類に入る町丁目の数を載せています。
 
-  - 多い・少ない指標は、分類に入った町丁目の指標（標準化した値）の平均が大きい順・小さい順です。z は全国平均から標準偏差いくつ分離れているかです
-  - label は多い指標から機械的に付けた名前で、name は人が付けた名前です（無いときは label）
+    - 大きい指標・小さい指標は、分類に入った町丁目の標準化した指標の平均が大きい順・小さい順に並べたものです。z は、その平均が全国平均から標準偏差いくつ分離れているかを表します
+    - label は大きい指標から機械的に付けた名前で、name は人が付けた名前です（人が付けていない場合は label と同じ値です）
+  en: |-
+    A list of the area classes assigned to towns (chome). Each row is one class, with the indicators that are higher and lower than the national average and the number of towns in the class.
+
+    - The high and low indicators are ordered by the class mean of each standardized indicator, from the largest and from the smallest. z is how many standard deviations the class mean is from the national average
+    - label is a name generated automatically from the high indicators, and name is a name given by a person (the same as label when no one has named the class)
 primary_key: [class]
 sources: [gis, ksj]
 columns:
