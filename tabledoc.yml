@@ -1,12 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: area_classification
-title: 地域分類
-description: |-
-  町丁目を、住んでいる人と住宅の構成から分類したデータセットです。令和2年国勢調査の小地域集計（年齢・世帯・住宅の所有と建て方・就業者の産業）と人口密度・最寄り駅からの距離から、混合ガウスモデルで分けました。町丁目ごとに、最も当てはまる分類と 2 番目の分類、それぞれの確率を持ちます。
+title:
+  ja: 地域分類
+  en: Area classification
+description:
+  ja: |-
+    町丁目を、住んでいる人と住宅の構成から分類したデータセットです。令和2年国勢調査の小地域集計（年齢・世帯・住宅の所有と建て方・就業者の産業）と人口密度・最寄り駅からの距離から、混合ガウスモデルで分けました。町丁目ごとに、最も当てはまる分類と 2 番目の分類、それぞれの確率を持ちます。
 
-  分類のモデル（標準化の値・主成分の係数・分類ごとの重みと平均と共分散）は JSON のファイルで、このデータセットのアセットとして保存しています。同じモデルとこのリポジトリの SQL で、同じ結果を再現できます。
+    分類のモデル（標準化の値・主成分の係数・分類ごとの重みと平均と共分散）は JSON のファイルで、このデータセットのアセットとして保存しています。同じモデルとこのリポジトリの SQL で、同じ結果を再現できます。
 
-  出典：「国勢調査」（総務省統計局、令和2年）、「国土数値情報 駅別乗降客数データ」（国土交通省）。Queria が加工したものです。
+    出典：「国勢調査」（総務省統計局、令和2年）、「国土数値情報 駅別乗降客数データ」（国土交通省）。Queria が加工したものです。
+  en: |-
+    Classifies towns (chome) by the composition of residents and housing. A Gaussian mixture model separates them using the small area tabulation of the 2020 Population Census (age, households, housing tenure and type, industry of employed persons), population density, and distance to the nearest station. Each town has its best-fitting class, its second-best class, and the probability of each.
+
+    The model (standardization values, principal component coefficients, and the weights, means, and covariances of each class) is a JSON file stored as an asset of this dataset. The same model and the SQL in this repository reproduce the same results.
+
+    Source: "Population Census" (Statistics Bureau of Japan, Ministry of Internal Affairs and Communications, 2020), "National Land Numerical Information: Station Passenger Traffic Data" (Ministry of Land, Infrastructure, Transport and Tourism). Processed by Queria.
 topics:
   - 地域
   - 町丁目
