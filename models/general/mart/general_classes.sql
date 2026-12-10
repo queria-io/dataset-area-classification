@@ -1,5 +1,3 @@
-{{ config(alias='classes') }}
-
 {# 地域分類の一覧。1 行が分類 1 つ。名前と、全国平均より多い・少ない指標と、当てはまる町丁目の数。
    分類の番号はモデル (model) の中でだけ意味を持つ。モデルを作り直すと番号の並びが変わることがある #}
 
@@ -14,7 +12,7 @@ class as (
 
 counted as (
     select s.class, count(*) as small_areas, sum(a.population) as population
-    from {{ ref('general_small_area') }} s
+    from {{ ref('general_small_areas') }} s
     join {{ ref('stg_area_profile_small_area') }} a using (key_code)
     group by s.class
 )

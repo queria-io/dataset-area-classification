@@ -1,7 +1,7 @@
 """町丁目の地域分類のモデルを fit し、reference/general/<名前>.json に書く。
 
 国勢調査が新しくなったときか、手法を変えたときだけ手で実行する。毎月の Sync は実行しない
-(Sync は JSON を読んで dbt の SQL で predict するだけ。models/general/mart/general_small_area.sql)。
+(Sync は JSON を読んで dbt の SQL で predict するだけ。models/general/mart/general_small_areas.sql)。
 
     uv run --group fit python scripts/fit.py census2020-v1
     uv run --group fit python scripts/fit.py census2020-v1 --reuse   # 前回の入力 (.fit/) を使う
@@ -91,10 +91,10 @@ def build_features(work: Path, reuse: bool) -> tuple[list[str], np.ndarray, list
     ).fetchall()]
     columns = ", ".join(f"max(value) FILTER (WHERE feature = '{f}')" for f in features)
     rows = con.execute(f"""
-        SELECT f.key_code, ln(s.residential_price_median) AS log_price, {columns}
+        SELECT f.key_code, ln(s.residential_price_median_yen_per_m2) AS log_price, {columns}
         FROM w.general.features f
-        JOIN ap.profile.small_area s USING (key_code)
-        GROUP BY f.key_code, s.residential_price_median
+        JOIN ap.profile.indicators_by_small_area s USING (key_code)
+        GROUP BY f.key_code, s.residential_price_median_yen_per_m2
         ORDER BY f.key_code
     """).fetchall()
     keys = [r[0] for r in rows]
