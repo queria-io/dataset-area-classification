@@ -11,7 +11,7 @@ class as (
 ),
 
 counted as (
-    select s.class, count(*) as small_areas, sum(a.population) as population
+    select s.class, count(*) as small_areas, sum(a.population)::bigint as population
     from {{ ref('general_small_areas') }} s
     join {{ ref('stg_area_profile_small_area') }} a using (key_code)
     group by s.class
