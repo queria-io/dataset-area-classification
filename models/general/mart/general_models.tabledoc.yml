@@ -19,43 +19,89 @@ primary_key: [model]
 sources: [gis, ksj]
 columns:
   - name: model
-    title: モデル
-    description: 元にした国勢調査の年と通し番号（census2020-v1 など）
+    title:
+      ja: モデル
+      en: Model
+    description:
+      ja: 元にした国勢調査の年と通し番号（census2020-v1 など）
+      en: Year and serial number of the Population Census used as the basis (census2020-v1 etc.)
   - name: census_year
-    title: 国勢調査の年
+    title:
+      ja: 国勢調査の年
+      en: Population Census year
   - name: fitted_at
-    title: 作成日時
+    title:
+      ja: 作成日時
+      en: Creation date and time
     description: UTC
   - name: method
-    title: 作り方
+    title:
+      ja: 作り方
+      en: How it was created
   - name: small_areas
-    title: 町丁目の数
-    description: モデルを作るのに使った町丁目の数
+    title:
+      ja: 町丁目の数
+      en: Number of chome
+    description:
+      ja: モデルを作るのに使った町丁目の数
+      en: Number of town and block areas used to build the model
   - name: features
-    title: 指標の数
+    title:
+      ja: 指標の数
+      en: Number of indicators
   - name: components
-    title: 主成分の数
+    title:
+      ja: 主成分の数
+      en: Number of principal components
   - name: explained_variance_ratio
-    title: 主成分の寄与率
-    description: 残した主成分で説明できる分散の割合
+    title:
+      ja: 主成分の寄与率
+      en: Contribution ratio of principal component
+    description:
+      ja: 残した主成分で説明できる分散の割合
+      en: Proportion of variance explained by the retained principal components
   - name: groups
-    title: 大分類の数
+    title:
+      ja: 大分類の数
+      en: Number of major categories
   - name: classes
-    title: 分類の数
+    title:
+      ja: 分類の数
+      en: Number of classes
   - name: group_stability_ari
-    title: 大分類の安定性
-    description: データを半分に分けて別々に作ったときの、大分類の一致度（調整ランド指数、1 で完全に一致）
+    title:
+      ja: 大分類の安定性
+      en: Stability of major category
+    description:
+      ja: データを半分に分けて別々に作ったときの、大分類の一致度（調整ランド指数、1 で完全に一致）
+      en: Agreement of the major classification when the data is split in half and each half is built separately (adjusted Rand index, 1 means complete agreement)
   - name: residential_land_price_eta2
-    title: 地価の説明力
-    description: 入力に使っていない住宅地の地価（対数）の差のうち、分類で説明できる割合（相関比 η²）
+    title:
+      ja: 地価の説明力
+      en: Explanatory power for land prices
+    description:
+      ja: 入力に使っていない住宅地の地価（対数）の差のうち、分類で説明できる割合（相関比 η²）
+      en: Proportion of the differences in residential land price (logarithm) not used as input that can be explained by the classification (correlation ratio η²)
   - name: median_probability
-    title: 確率の中央値
-    description: 町丁目ごとの最も大きい分類の確率の中央値
+    title:
+      ja: 確率の中央値
+      en: Median probability
+    description:
+      ja: 町丁目ごとの最も大きい分類の確率の中央値
+      en: Median of the probability of the largest classification per town and block area
   - name: sha256
-    title: モデルのファイル
-    description: JSON の SHA-256。ファイルはアセットとして保存している
+    title:
+      ja: モデルのファイル
+      en: Model file
+    description:
+      ja: JSON の SHA-256。ファイルはアセットとして保存している
+      en: SHA-256 of the JSON. The file is stored as an asset
     asset: true
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: media_type
-    title: メディアタイプ
+    title:
+      ja: メディアタイプ
+      en: Media type
