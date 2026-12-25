@@ -21,29 +21,59 @@ primary_key: [key_code]
 sources: [gis, ksj]
 columns:
   - name: key_code
-    title: 小地域コード
-    description: 国勢調査の小地域コード（KEY_CODE）
+    title:
+      ja: 小地域コード
+      en: Small area code
+    description:
+      ja: 国勢調査の小地域コード（KEY_CODE）
+      en: Population Census small area code (KEY_CODE)
     entity: small_area
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: model
-    title: モデル
-    description: 分類したモデルの名前（models の model）
+    title:
+      ja: モデル
+      en: Model
+    description:
+      ja: 分類したモデルの名前（models の model）
+      en: Name of the model used for classification (model in models)
   - name: class
-    title: 分類
-    description: 確率の最も大きい分類の番号（classes の class）
+    title:
+      ja: 分類
+      en: Classification
+    description:
+      ja: 確率の最も大きい分類の番号（classes の class）
+      en: Number of the classification with the largest probability (class in classes)
   - name: class_group
-    title: 大分類
-    description: 分類の上の大分類の番号
+    title:
+      ja: 大分類
+      en: Major category
+    description:
+      ja: 分類の上の大分類の番号
+      en: Number of the major class above in the classification
   - name: class_name
-    title: 分類の名前
+    title:
+      ja: 分類の名前
+      en: Classification name
   - name: probability
-    title: 分類の確率
-    description: 0〜1。大分類の確率 × 大分類の中の分類の確率
+    title:
+      ja: 分類の確率
+      en: Classification probability
+    description:
+      ja: 0〜1。大分類の確率 × 大分類の中の分類の確率
+      en: 0-1. Probability of the major division × probability of the class within the major division
   - name: second_class
-    title: 2 番目の分類
+    title:
+      ja: 2 番目の分類
+      en: 2nd classification
   - name: second_class_name
-    title: 2 番目の分類の名前
+    title:
+      ja: 2 番目の分類の名前
+      en: Name of the 2nd classification
   - name: second_probability
-    title: 2 番目の分類の確率
+    title:
+      ja: 2 番目の分類の確率
+      en: Probability of the 2nd classification

@@ -17,26 +17,52 @@ primary_key: [class]
 sources: [gis, ksj]
 columns:
   - name: model
-    title: モデル
+    title:
+      ja: モデル
+      en: Model
   - name: class
-    title: 分類
+    title:
+      ja: 分類
+      en: Classification
   - name: class_group
-    title: 大分類
+    title:
+      ja: 大分類
+      en: Major category
   - name: name
-    title: 名前
+    title:
+      ja: 名前
+      en: Name
   - name: label
-    title: 指標から付けた名前
+    title:
+      ja: 指標から付けた名前
+      en: Name derived from the indicator
   - name: high_features
-    title: 多い指標
+    title:
+      ja: 多い指標
+      en: Prevalent indicator
   - name: low_features
-    title: 少ない指標
+    title:
+      ja: 少ない指標
+      en: Indicators that are low
   - name: high
-    title: 多い指標と値
-    description: feature（指標の列名）・label（名前）・z（全国平均からの差を標準偏差で割った値）
+    title:
+      ja: 多い指標と値
+      en: Prevalent indicator and value
+    description:
+      ja: feature（指標の列名）・label（名前）・z（全国平均からの差を標準偏差で割った値）
+      en: feature (column name of the indicator), label (name), z (difference from the national average divided by the standard deviation)
   - name: low
-    title: 少ない指標と値
+    title:
+      ja: 少ない指標と値
+      en: Indicators that are low, with values
   - name: small_areas
-    title: 町丁目の数
+    title:
+      ja: 町丁目の数
+      en: Number of chome
   - name: population
-    title: 人口
-    description: 令和2年国勢調査
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 令和2年国勢調査
+      en: 2020 (Reiwa 2) Population Census
