@@ -49,6 +49,8 @@ spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
   - name: general
-    title: 汎用の地域分類
+    title:
+      ja: 汎用の地域分類
+      en: General area classifications
 
 synonyms: [地域分類, 地域類型, 町丁目 分類, ジオデモグラフィクス, エリアクラスタリング]
