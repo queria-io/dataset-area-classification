@@ -17,12 +17,20 @@ description:
 
     Source: "Population Census" (Statistics Bureau of Japan, Ministry of Internal Affairs and Communications, 2020), "National Land Numerical Information: Station Passenger Traffic Data" (Ministry of Land, Infrastructure, Transport and Tourism). Processed by Queria.
 topics:
-  - 地域
-  - 町丁目
-  - 小地域
-  - 地域分類
-  - 国勢調査
-  - クラスタリング
+  ja:
+    - 地域
+    - 町丁目
+    - 小地域
+    - 地域分類
+    - 国勢調査
+    - クラスタリング
+  en:
+    - regions
+    - neighborhoods
+    - small areas
+    - area classification
+    - census
+    - clustering
 language: ja
 licenses:
   - JP-GOV-STD-2.0
