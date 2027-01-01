@@ -38,14 +38,14 @@ area_classification:
             # 1 つも生成されない。fdl commit はインライン化された行を断るので、常に切る
             DATA_INLINING_ROW_LIMIT: 0
         # 元にする Queria の公開データセット。読むだけ
-        - path: "ducklake:https://data.queria.io/datasets/queria/e_stat/metadata.db"
+        - path: "ducklake:{{ env_var('UPSTREAM_CATALOGS', 'https://data.queria.io/datasets/queria') }}/e_stat/metadata.db"
           alias: e_stat
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/e_stat/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/area_profile/metadata.db"
+        - path: "ducklake:{{ env_var('UPSTREAM_CATALOGS', 'https://data.queria.io/datasets/queria') }}/area_profile/metadata.db"
           alias: area_profile
           is_ducklake: true
           read_only: true
